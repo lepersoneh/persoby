@@ -1,0 +1,715 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persoby — Find Your People</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar" id="top">
+    <a href="index.html#top" class="logo">PERSOBY<span>✳</span></a>
+
+    <div class="nav-links">
+        <a href="index.html#top">Home</a>
+        <a href="index.html#discover">Discover</a>
+        <a href="profile.html">Profile</a>
+        <a href="index.html?create=1#profile" class="nav-button">CREATE ↗</a>
+    </div>
+</nav>
+
+
+    <!-- WELCOME / HERO -->
+
+    <header class="hero">
+
+        <div class="hero-copy">
+
+            <span class="eyebrow">A PLACE FOR THE UNEXPECTED</span>
+
+            <h1>Persoby<span>✳</span></h1>
+
+            <p class="hero-description">
+                Find your people, or not, we dont care..
+            </p>
+
+            <button id="welcome-button">Find them <span>↗</span></button>
+
+            <p id="response" class="welcome-response">
+                Well... let's see who you find.
+            </p>
+
+            <div class="hero-footnote">
+                <span>+ FIND</span>
+                <span>− MISS</span>
+                <span>✳ FINALLY</span>
+            </div>
+
+        </div>
+
+
+        <div class="hero-art">
+
+            <div class="art-topline">
+                <span>PEOPLE FOUND</span>
+                <span>NO. 001</span>
+            </div>
+
+            <div class="art-symbol">✳</div>
+
+            <div class="art-question">WHO?</div>
+
+            <p>A collection of possibilities.</p>
+
+            <div class="art-bottomline">
+                <span>PEOPLE ARE INTERESTING...</span>
+                <span>↗</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <main>
+
+        <!-- PROFILE CREATION -->
+
+        <section class="profile-section" id="profile">
+
+            <div class="profile-heading">
+                <span class="eyebrow">THE HUMAN INDEX / ENTRY 001</span>
+                <h2>Before we find your people...</h2>
+                <p>Let's find out a little about you.</p>
+            </div>
+
+            <div class="profile-form-container">
+
+                <div class="profile-form-intro">
+                    <span>✳ YOUR IDENTITY</span>
+                    <h3>Every person is a different universe.</h3>
+                    <p>
+                        Start with the basics. You can explore your talents,
+                        personality and interests afterwards.
+                    </p>
+                </div>
+
+                <form id="profile-form">
+
+                    <!-- STEP ONE: IDENTITY -->
+                     <div id="profile-step-one"></div>
+                    <div class="profile-field identity-field">
+                        <label for="display-name">01 / DISPLAY NAME</label>
+                        <input
+                            type="text"
+                            id="display-name"
+                            placeholder="What should people call you?"
+                            maxlength="24"
+                            required
+                        >
+                    </div>
+
+                    <div class="profile-field identity-field">
+                        <label for="profile-bio">02 / A LITTLE ABOUT YOU</label>
+                        <textarea
+                            id="profile-bio"
+                            placeholder="Describe yourself in your own words..."
+                            maxlength="180"
+                            rows="4"
+                        ></textarea>
+                        <span class="character-limit">MAX. 180 CHARACTERS</span>
+                    </div>
+
+                    <button type="button" id="profile-continue">
+    Continue
+</button>
+ </div>
+                    <!-- STEP TWO: TALENTS -->
+
+                    <div class="profile-step-two" id="profile-step-two">
+
+                        <span class="experience-label">03 / YOUR ABILITIES</span>
+                        <h3>What do you bring into the world?</h3>
+                        <p>Select the things you enjoy doing or are interested in developing.</p>
+
+                        <div class="profile-talent-grid">
+
+                            <label class="profile-talent">
+                                <input type="checkbox" name="profile-talent" value="Art & Design">
+                                <span>✳</span>
+                                <strong>Art & Design</strong>
+                                <small>Visual creativity and design.</small>
+                            </label>
+
+                            <label class="profile-talent">
+                                <input type="checkbox" name="profile-talent" value="Music">
+                                <span>♫</span>
+                                <strong>Music</strong>
+                                <small>Singing, instruments and production.</small>
+                            </label>
+
+                            <label class="profile-talent">
+                                <input type="checkbox" name="profile-talent" value="Technology">
+                                <span>⌘</span>
+                                <strong>Technology</strong>
+                                <small>Coding and digital creation.</small>
+                            </label>
+
+                            <label class="profile-talent">
+                                <input type="checkbox" name="profile-talent" value="Writing">
+                                <span>✎</span>
+                                <strong>Writing</strong>
+                                <small>Stories, poetry and ideas.</small>
+                            </label>
+
+                        </div>
+
+                        <button type="button" id="profile-talent-continue">
+                            CONTINUE ↗
+                        </button>
+                        <button type="button" id="profile-back">
+                            ↶ BACK
+                        </button>
+
+                    </div>
+
+                    <!-- STEP THREE: PERSONALITY -->
+
+                    <div class="profile-step-three" id="profile-step-three">
+
+                        <span class="experience-label">04 / YOUR PERSONALITY</span>
+                        <h3>How does your mind move?</h3>
+                        <p>Select the MBTI type that best describes you.</p>
+
+                        <div class="mbti-grid">
+                            <label class="mbti-option"><input type="radio" name="profile-mbti" value="INTJ"><span>INTJ</span></label>
+                            <label class="mbti-option"><input type="radio" name="profile-mbti" value="INTP"><span>INTP</span></label>
+                            <label class="mbti-option"><input type="radio" name="profile-mbti" value="ENTJ"><span>ENTJ</span></label>
+                            <label class="mbti-option"><input type="radio" name="profile-mbti" value="ENTP"><span>ENTP</span></label>
+
+                            <label class="mbti-option"><input type="radio" name="profile-mbti" value="INFJ"><span>INFJ</span></label>
+                            <label class="mbti-option"><input type="radio" name="profile-mbti" value="INFP"><span>INFP</span></label>
+                            <label class="mbti-option"><input type="radio" name="profile-mbti" value="ENFJ"><span>ENFJ</span></label>
+                            <label class="mbti-option"><input type="radio" name="profile-mbti" value="ENFP"><span>ENFP</span></label>
+
+                            <label class="mbti-option"><input type="radio" name="profile-mbti" value="ISTJ"><span>ISTJ</span></label>
+                            <label class="mbti-option"><input type="radio" name="profile-mbti" value="ISFJ"><span>ISFJ</span></label>
+                            <label class="mbti-option"><input type="radio" name="profile-mbti" value="ESTJ"><span>ESTJ</span></label>
+                            <label class="mbti-option"><input type="radio" name="profile-mbti" value="ESFJ"><span>ESFJ</span></label>
+
+                            <label class="mbti-option"><input type="radio" name="profile-mbti" value="ISTP"><span>ISTP</span></label>
+                            <label class="mbti-option"><input type="radio" name="profile-mbti" value="ISFP"><span>ISFP</span></label>
+                            <label class="mbti-option"><input type="radio" name="profile-mbti" value="ESTP"><span>ESTP</span></label>
+                            <label class="mbti-option"><input type="radio" name="profile-mbti" value="ESFP"><span>ESFP</span></label>
+                        </div>
+
+                        <label class="mbti-option mbti-unsure">
+                            <input type="radio" name="profile-mbti" value="Not sure yet">
+                            <span>I'm not sure yet ✳</span>
+                        </label>
+
+                        <button type="button" id="profile-personality-back">
+                            ↶ BACK
+                        </button>
+
+                        <button type="button" id="profile-interest-continue">
+                            CONTINUE ↗
+                        </button>
+
+                    </div>
+
+                    <!-- STEP FOUR: INTERESTS -->
+
+                    
+<div class="profile-step-four" id="profile-step-four">
+
+    <span class="experience-label">05 / YOUR INTERESTS</span>
+    <h3>What catches your attention?</h3>
+    <p>Choose the things you're curious about, passionate about, or simply enjoy.</p>
+
+    <div class="profile-interest-grid">
+
+        <label class="profile-interest">
+            <input type="checkbox" name="profile-interest" value="Entertainment">
+            <span>♫</span>
+            <strong>Entertainment</strong>
+            <small>Films, music, gaming and animation.</small>
+        </label>
+
+        <label class="profile-interest">
+            <input type="checkbox" name="profile-interest" value="Knowledge">
+            <span>⌕</span>
+            <strong>Knowledge</strong>
+            <small>Psychology, science, history and philosophy.</small>
+        </label>
+
+        <label class="profile-interest">
+            <input type="checkbox" name="profile-interest" value="Lifestyle">
+            <span>✧</span>
+            <strong>Lifestyle</strong>
+            <small>Fashion, travel, culture and everyday life.</small>
+        </label>
+
+        <label class="profile-interest">
+            <input type="checkbox" name="profile-interest" value="Creative">
+            <span>✎</span>
+            <strong>Creative</strong>
+            <small>Art, photography, storytelling and design.</small>
+        </label>
+
+    </div>
+
+    <button type="button" id="profile-interest-back">
+        ↶ BACK
+    </button>
+    <button type="button" id="profile-animal-continue">
+        DISCOVER YOUR ANIMAL ↗
+    </button>
+
+</div>
+
+<div class="profile-step-five" id="profile-step-five" style="display: none;">
+
+    <span class="experience-label">06 / YOUR ANIMAL IDENTITY</span>
+    <h3>Which one feels most like you?</h3>
+    <p>Answer these questions instinctively. There are no right or wrong answers.</p>
+
+    <div class="animal-question">
+        <h4>01 — In a group, you're usually...</h4>
+        <label><input type="radio" name="animal-q1" value="dog"> The friendly one who connects everyone.</label>
+        <label><input type="radio" name="animal-q1" value="cat"> The independent one who observes.</label>
+        <label><input type="radio" name="animal-q1" value="lion"> The confident one who takes initiative.</label>
+        <label><input type="radio" name="animal-q1" value="fox"> The clever one with unexpected ideas.</label>
+    </div>
+
+    <div class="animal-question">
+        <h4>02 — Your ideal free day?</h4>
+        <label><input type="radio" name="animal-q2" value="rabbit"> A peaceful day with little surprises.</label>
+        <label><input type="radio" name="animal-q2" value="wolf"> Exploring somewhere new.</label>
+        <label><input type="radio" name="animal-q2" value="hamster"> Staying cozy with favourite activities.</label>
+        <label><input type="radio" name="animal-q2" value="tiger"> Doing something exciting and challenging.</label>
+    </div>
+
+    <div class="animal-question">
+        <h4>03 — When something goes wrong, you...</h4>
+        <label><input type="radio" name="animal-q3" value="fox"> Think of a clever solution.</label>
+        <label><input type="radio" name="animal-q3" value="lion"> Take charge and face it.</label>
+        <label><input type="radio" name="animal-q3" value="cat"> Step back and think privately.</label>
+        <label><input type="radio" name="animal-q3" value="dog"> Look for support and work through it.</label>
+    </div>
+
+    <div class="animal-question">
+        <h4>04 — What matters most to you?</h4>
+        <label><input type="radio" name="animal-q4" value="wolf"> Loyalty and trust.</label>
+        <label><input type="radio" name="animal-q4" value="tiger"> Freedom and independence.</label>
+        <label><input type="radio" name="animal-q4" value="rabbit"> Peace and comfort.</label>
+        <label><input type="radio" name="animal-q4" value="lion"> Courage and purpose.</label>
+    </div>
+
+    <div class="animal-question">
+        <h4>05 — People might describe you as...</h4>
+        <label><input type="radio" name="animal-q5" value="hamster"> Curious and full of little interests.</label>
+        <label><input type="radio" name="animal-q5" value="dog"> Warm and approachable.</label>
+        <label><input type="radio" name="animal-q5" value="cat"> Mysterious and thoughtful.</label>
+        <label><input type="radio" name="animal-q5" value="fox"> Witty and unpredictable.</label>
+    </div>
+
+    <div class="animal-question">
+        <h4>06 — Choose your kind of energy.</h4>
+        <label><input type="radio" name="animal-q6" value="tiger"> Bold and adventurous.</label>
+        <label><input type="radio" name="animal-q6" value="rabbit"> Gentle and calm.</label>
+        <label><input type="radio" name="animal-q6" value="wolf"> Quietly determined.</label>
+        <label><input type="radio" name="animal-q6" value="hamster"> Playful and enthusiastic.</label>
+    </div>
+
+    <div class="animal-question">
+        <h4>07 — Pick the description you relate to most.</h4>
+        <label><input type="radio" name="animal-q7" value="lion"> I naturally enjoy taking the lead.</label>
+        <label><input type="radio" name="animal-q7" value="cat"> I like doing things my own way.</label>
+        <label><input type="radio" name="animal-q7" value="dog"> The people around me matter deeply.</label>
+        <label><input type="radio" name="animal-q7" value="fox"> I enjoy seeing things differently.</label>
+    </div>
+
+    <button type="button" id="profile-animal-back">
+        ↶ BACK
+    </button>
+    <button type="button" id="profile-finish">
+        CREATE MY PROFILE ✳
+    </button>
+
+</div>
+
+</form>
+</div>
+
+
+        </section>
+
+        <!-- SAVED PROFILE: THIS IS A SIBLING OF THE CREATION SECTION -->
+
+        
+
+
+        <section class="discovery-section" id="discover">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">THE SEARCH BEGINS</span>
+                    <h2>What are we looking for?</h2>
+                </div>
+
+                <span class="section-number">01 — 03</span>
+
+            </div>
+
+
+            <!-- DISCOVERY CARDS -->
+
+            <div class="discovery-grid">
+
+                <div class="discovery-item talent-card"
+                     data-description="Explore the skills you have, the things you create, and the abilities you're still discovering.">
+
+                    <span class="card-number">01 / ABILITY</span>
+                    <h3>Talent.</h3>
+                    <p>Things you can do that make you, you.</p>
+                    <div class="card-symbol">✳</div>
+                    <span class="inspect">INSPECT ↗</span>
+
+                </div>
+
+
+                <div class="discovery-item personality-card"
+                     data-description="Explore how you think, communicate, perceive the world, and understand yourself.">
+
+                    <span class="card-number">02 / MIND</span>
+                    <h3>Personality.</h3>
+                    <p>The little universe happening inside your head.</p>
+                    <div class="card-symbol">◉</div>
+                    <span class="inspect">INSPECT ↗</span>
+
+                </div>
+
+
+                <div class="discovery-item interests-card"
+                     data-description="Explore the subjects, hobbies, ideas and little things that capture your curiosity.">
+
+                    <span class="card-number">03 / CURIOSITY</span>
+                    <h3>Interests.</h3>
+                    <p>Things that make you stop and wonder.</p>
+                    <div class="card-symbol">⌁</div>
+                    <span class="inspect">INSPECT ↗</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- DISCOVERY RESPONSE -->
+
+            <div class="discovery-response" id="discovery-response">
+
+                <span>YOUR DISCOVERY STARTS HERE</span>
+
+                <h3>Choose a category.</h3>
+
+                <p>Select a category above to explore it.</p>
+
+            </div>
+
+
+            <!-- TALENT DISCOVERY -->
+
+            <div class="experience talent-experience" id="talent-experience">
+
+                <span class="experience-label">01 / TALENT DISCOVERY</span>
+
+                <h2>What are you good at?</h2>
+
+                <p>Explore the things people create, practise and do.</p>
+
+
+                <div class="experience-grid talent-options">
+
+                    <div class="experience-option talent-option"
+                         data-talent="art">
+
+                        <span>✳</span>
+                        <h3>Art & Design</h3>
+                        <p>Illustration, fashion, visual creativity.</p>
+
+                    </div>
+
+
+                    <div class="experience-option talent-option"
+                         data-talent="music">
+
+                        <span>♫</span>
+                        <h3>Music</h3>
+                        <p>Singing, instruments, music production.</p>
+
+                    </div>
+
+
+                    <div class="experience-option talent-option"
+                         data-talent="technology">
+
+                        <span>⌘</span>
+                        <h3>Technology</h3>
+                        <p>Coding, engineering, digital creation.</p>
+
+                    </div>
+
+
+                    <div class="experience-option talent-option"
+                         data-talent="writing">
+
+                        <span>✎</span>
+                        <h3>Writing</h3>
+                        <p>Stories, poetry, ideas.</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="detail-panel" id="talent-detail">
+
+                    <span>YOUR SELECTED TALENT</span>
+
+                    <h3>Choose your field.</h3>
+
+                    <p>Select a category above to explore it.</p>
+
+                    <div class="tag-list" id="talent-tags"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PERSONALITY DISCOVERY -->
+
+            <div class="experience personality-experience"
+                 id="personality-experience">
+
+                <span class="experience-label">02 / PERSONALITY DISCOVERY</span>
+
+                <h2>How does your mind work?</h2>
+
+                <p>Explore the different ways people think, perceive and interact with the world.</p>
+
+
+                <div class="experience-grid personality-options">
+
+                    <div class="experience-option personality-option"
+                         data-personality="mbti">
+
+                        <span>◉</span>
+                        <h3>MBTI</h3>
+                        <p>Explore personality types and cognitive preferences.</p>
+
+                    </div>
+
+
+                    <div class="experience-option personality-option"
+                         data-personality="communication">
+
+                        <span>⌁</span>
+                        <h3>Communication</h3>
+                        <p>Discover different ways people express themselves.</p>
+
+                    </div>
+
+
+                    <div class="experience-option personality-option"
+                         data-personality="thinking">
+
+                        <span>✳</span>
+                        <h3>Thinking Styles</h3>
+                        <p>Explore how people approach ideas and problems.</p>
+
+                    </div>
+
+
+                    <div class="experience-option personality-option"
+                         data-personality="social">
+
+                        <span>◇</span>
+                        <h3>Social Preferences</h3>
+                        <p>Discover how people enjoy connecting with others.</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="detail-panel" id="personality-detail">
+
+                    <span>YOUR SELECTED SUBJECT</span>
+
+                    <h3>Choose an area.</h3>
+
+                    <p>Select a subject above to explore it.</p>
+
+                    <div class="tag-list" id="personality-tags"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INTERESTS DISCOVERY -->
+
+            <div class="experience interests-experience"
+                 id="interests-experience">
+
+                <span class="experience-label">03 / INTERESTS DISCOVERY</span>
+
+                <h2>What captures your curiosity?</h2>
+
+                <p>Explore the subjects, hobbies and ideas people enjoy.</p>
+
+
+                <div class="experience-grid interests-options">
+
+                    <div class="experience-option interests-option"
+                         data-interest="entertainment">
+
+                        <span>♫</span>
+                        <h3>Entertainment</h3>
+                        <p>Music, films, games and stories.</p>
+
+                    </div>
+
+
+                    <div class="experience-option interests-option"
+                         data-interest="knowledge">
+
+                        <span>⌘</span>
+                        <h3>Knowledge</h3>
+                        <p>Science, history, psychology and ideas.</p>
+
+                    </div>
+
+
+                    <div class="experience-option interests-option"
+                         data-interest="lifestyle">
+
+                        <span>◇</span>
+                        <h3>Lifestyle</h3>
+                        <p>Fashion, food, travel and everyday interests.</p>
+
+                    </div>
+
+
+                    <div class="experience-option interests-option"
+                         data-interest="creative">
+
+                        <span>✳</span>
+                        <h3>Creative Worlds</h3>
+                        <p>Art, design, imagination and making things.</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="detail-panel" id="interests-detail">
+
+                    <span>YOUR SELECTED INTEREST</span>
+
+                    <h3>Choose a subject.</h3>
+
+                    <p>Select an area above to explore it.</p>
+
+                    <div class="tag-list" id="interests-tags"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESET -->
+
+            <div class="reset-area">
+                <button id="reset-discovery">RESET ↺</button>
+            </div>
+
+        </section>
+
+
+        <!-- ARCHIVE -->
+
+        <section class="archive-section">
+
+            <div class="archive-heading">
+
+                <div>
+                    <span class="eyebrow">PERSOBY ARCHIVES / VOL. 001</span>
+                    <h2>THE HUMAN INDEX <span>✳</span></h2>
+                </div>
+
+                <div class="archive-status">
+                    <span class="status-dot"></span>
+                    INDEXING HUMANITY
+                </div>
+
+            </div>
+
+
+            <div class="archive-counter">
+
+                <div>
+                    <span class="counter-number">000</span>
+                    <p>PEOPLE JOINED</p>
+                </div>
+
+                <span class="database-status">
+                    DATABASE STATUS: AWAITING DISCOVERY
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-top">
+
+            <a href="#top" class="logo">PERSOBY<span>✳</span></a>
+
+            <span>THE HUMAN INDEX · 001</span>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>Not everyone is your person.</p>
+            <p>And that's perfectly fine.</p>
+
+            <span>© PERSOBY 2026</span>
+
+        </div>
+
+        <div class="footer-credit">
+            MADE FOR THE CURIOUS ✳
+        </div>
+
+    </footer>
+
+</body>
+</html>

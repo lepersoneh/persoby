@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persoby — Your Profile</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="profile.js" defer></script>
+</head>
+
+<body>
+
+    <nav class="navbar" id="top">
+        <a href="index.html#top" class="logo">PERSOBY<span>✳</span></a>
+
+        <div class="nav-links">
+            <a href="index.html#top">Home</a>
+            <a href="index.html#discover">Discover</a>
+            <a href="profile.html">Profile</a>
+            <a href="index.html#profile" class="nav-button">CREATE ↗</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <section class="saved-profile" id="saved-profile" style="display: none;">
+
+    <div class="saved-profile-heading">
+        <span class="eyebrow">THE HUMAN INDEX / YOUR ENTRY</span>
+        <h2>Your universe, documented.</h2>
+        <p>Your place in the Persoby index.</p>
+    </div>
+
+    <!-- PROFILE HEADER -->
+    <div class="saved-profile-header">
+
+        <label class="saved-profile-avatar" for="avatar-upload">
+            <input
+                type="file"
+                id="avatar-upload"
+                accept="image/*"
+                hidden
+            >
+
+            <img id="saved-avatar-image" alt="Profile avatar">
+            <span id="avatar-placeholder">✳</span>
+            <small>ADD IMAGE ↗</small>
+        </label>
+
+        <div class="saved-profile-identity">
+            <h3 id="saved-name"></h3>
+            <span id="saved-mbti-badge">PERSONALITY</span>
+        </div>
+
+    </div>
+
+    <!-- PROFILE INFORMATION CARD -->
+    <div class="saved-profile-card">
+
+        <span class="experience-label">PERSOBY MEMBER</span>
+
+        <p id="saved-bio">Your story starts here.</p>
+
+        <div class="saved-profile-divider"></div>
+         
+<div class="saved-animal-identity">
+    <span class="experience-label">YOUR ANIMAL IDENTITY</span>
+    <h3 id="saved-animal-name">Unknown Creature</h3>
+    <p id="saved-animal-description">
+        Your animal identity awaits discovery...
+    </p>
+</div>
+
+        <div class="saved-profile-details">
+
+            <div>
+                <span>PERSONALITY</span>
+                <strong id="saved-mbti">Not specified</strong>
+            </div>
+
+            <div>
+                <span>TALENTS</span>
+                <p id="saved-talents">Not added yet</p>
+            </div>
+
+            <div>
+                <span>INTERESTS</span>
+                <p id="saved-interests">Not added yet</p>
+            </div>
+
+        </div>
+
+        <span class="saved-profile-footer">
+            THE HUMAN INDEX · PERSOBY ✳
+        </span>
+
+        <button id="edit-profile" type="button">
+            EDIT PROFILE ↗
+        </button>
+
+    </div>
+
+</section>
+
+
+    </main>
+
+</body>
+</html>
