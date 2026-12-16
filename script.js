@@ -795,3 +795,16 @@ if (
 ) {
     profileCreator.style.display = "block";
 }
+
+// REGISTER PERSOBY SERVICE WORKER
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => {
+        console.log("Persoby service worker registered!");
+      })
+      .catch((error) => {
+        console.error("Service worker registration failed:", error);
+      });
+  });
+}
