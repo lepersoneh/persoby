@@ -1,0 +1,106 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Persons | Persoby</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Persons.css">
+</head>
+
+<body>
+
+<nav class="navbar" id="top">
+    <a href="index.html#top" class="logo">PERSOBY<span>✳</span></a>
+
+    <div class="nav-links">
+        <a href="index.html#top">Home</a>
+        <a href="index.html#discover">Discover</a>
+        <a href="profile.html">Profile</a>
+        <a href="index.html#profile">Build Profile</a>
+        <a href="Persons.html" class="active">Persons</a>
+        <a href="auth.html" class="nav-button">CREATE ↗</a>
+    </div>
+
+    <div id="account-status" class="account-status">
+        Checking account...
+    </div>
+</nav>
+
+
+<main class="persons-page">
+
+    <header class="persons-heading">
+        <h1>Your <span>Persons</span> ✳</h1>
+        <p>
+            Some people just... idk man what you think.
+            Here's where you find them.
+        </p>
+    </header>
+
+    <section class="persons-panel">
+
+        <div id="persons-login" class="persons-login" hidden>
+            <h2>Your people are most likely waiting for someone,could it be you?.</h2>
+            <p>
+                Sign in to manage requests and connect with other members.
+            </p>
+            <a href="auth.html">Sign in / Create account ↗</a>
+        </div>
+
+        <div id="persons-content" hidden>
+
+            <div class="persons-message" id="persons-message"
+                 role="status" aria-live="polite"></div>
+
+            <div class="persons-tabs">
+                <button class="persons-tab active"
+                        data-tab="accepted">
+                    Persons
+                </button>
+
+                <button class="persons-tab"
+                        data-tab="incoming">
+                    Requests
+                    <span class="request-count" id="request-count"></span>
+                </button>
+
+                <button class="persons-tab"
+                        data-tab="sent">
+                    Sent
+                </button>
+            </div>
+
+            <section class="persons-section">
+                <h2 class="persons-section-title"
+                    id="persons-section-title">
+                    Your people
+                </h2>
+
+                <p class="persons-section-description"
+                   id="persons-section-description">
+                    The people you've mutually connected with.
+                </p>
+
+                <div class="persons-list" id="persons-list">
+                    <div class="persons-loading">
+                        Loading your people...
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="Persons.js" defer></script>
+
+</body>
+</html>

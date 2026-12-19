@@ -8,21 +8,31 @@
     <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ffffff">
     <link rel="stylesheet" href="style.css">
-    <script src="profile.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="profile.js" defer></script>
 </head>
 
 <body>
 
-    <nav class="navbar" id="top">
-        <a href="index.html#top" class="logo">PERSOBY<span>✳</span></a>
+    
+<nav class="navbar" id="top">
+    <a href="index.html#top" class="logo">PERSOBY<span>✳</span></a>
 
-        <div class="nav-links">
-            <a href="index.html#top">Home</a>
-            <a href="index.html#discover">Discover</a>
-            <a href="profile.html">Profile</a>
-            <a href="index.html#profile" class="nav-button">CREATE ↗</a>
-        </div>
-    </nav>
+    <div class="nav-links">
+        <a href="index.html#top">Home</a>
+        <a href="index.html#discover">Discover</a>
+        <a href="profile.html">Profile</a>
+        <a href="index.html#profile">Build Profile</a>
+        <a href="Persons.html">Persons</a>
+        <a href="auth.html" class="nav-button">CREATE ↗</a>
+    </div>
+
+    <div id="account-status" class="account-status">
+        Checking account...
+    </div>
+</nav>
+
 
     <main>
 

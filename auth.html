@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Enter Persoby ✳</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="auth-page">
+
+        <a href="index.html" class="auth-logo">
+            PERSOBY<span>✳</span>
+        </a>
+
+        <section class="auth-container">
+             <div class="auth-atmosphere">
+    <span class="auth-star star-one">✳</span>
+    <span class="auth-star star-two">✧</span>
+    <span class="auth-star star-three">✳</span>
+    <span class="auth-star star-four">✦</span>
+</div>
+
+<div class="auth-emblem">✳</div>
+            <div class="auth-heading">
+                <span class="eyebrow">THE HUMAN INDEX / ACCESS</span>
+
+                <h1>Every universe begins somewhere,ours came with a bang?</h1>
+
+                <p>
+                    Create an account or return to your little corner
+                    of Persoby, your choice!
+                </p>
+            </div>
+
+            <div class="auth-tabs">
+                <button type="button" id="show-signup" class="active">
+                    CREATE ACCOUNT
+                </button>
+
+                <button type="button" id="show-login">
+                    LOG IN
+                </button>
+            </div>
+
+            <form id="signup-form">
+
+                <label for="signup-email">EMAIL ADDRESS</label>
+                <input
+                    type="email"
+                    id="signup-email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="signup-password">PASSWORD</label>
+                <input
+                    type="password"
+                    id="signup-password"
+                    placeholder="At least 8 characters"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button type="submit">
+                    CREATE MY ACCOUNT ↗
+                </button>
+
+                <p id="signup-message" aria-live="polite"></p>
+
+            </form>
+
+            <form id="login-form" style="display: none;">
+
+                <label for="login-email">EMAIL ADDRESS</label>
+                <input
+                    type="email"
+                    id="login-email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="login-password">PASSWORD</label>
+                <input
+                    type="password"
+                    id="login-password"
+                    placeholder="Your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">
+                    ENTER PERSOBY ↗
+                </button>
+
+                <p id="login-message" aria-live="polite"></p>
+
+            </form>
+
+            <div class="auth-footer">
+                <p>NOT EVERYONE IS YOUR PERSON.</p>
+                <span>© PERSOBY 2026</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="auth.js"></script>
+
+</body>
+</html>

@@ -8,7 +8,10 @@
     <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ffffff">
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="script.js" defer></script>
+<script src="discover-members.js" defer></script>
 </head>
 
 <body>
@@ -22,8 +25,13 @@
         <a href="index.html#top">Home</a>
         <a href="index.html#discover">Discover</a>
         <a href="profile.html">Profile</a>
-        <a href="index.html?create=1#profile" class="nav-button">CREATE ↗</a>
+        <a href="index.html#profile">Build Profile</a>
+        <a href="Persons.html">Persons</a>
+        <a href="auth.html" class="nav-button">CREATE ↗</a>
     </div>
+    <div id="account-status" class="account-status">
+    Checking account...
+</div>
 </nav>
 
 
@@ -44,13 +52,13 @@
             <button id="welcome-button">Find them <span>↗</span></button>
 
             <p id="response" class="welcome-response">
-                Well... let's see who you find.
+                Well... what did you expect,a redirect???
             </p>
 
             <div class="hero-footnote">
-                <span>+ FIND</span>
-                <span>− MISS</span>
-                <span>✳ FINALLY</span>
+                <span>+ FOUND YOU</span>
+                <span>− NAH I CANT</span>
+                <span>✳ YOU LOOK NICE,JUST NO THOUGH</span>
             </div>
 
         </div>
@@ -87,7 +95,7 @@
         <section class="profile-section" id="profile">
 
             <div class="profile-heading">
-                <span class="eyebrow">THE HUMAN INDEX / ENTRY 001</span>
+                <span class="eyebrow">THE PEOPLES / ENTRY 001</span>
                 <h2>Before we find your people...</h2>
                 <p>Let's find out a little about you.</p>
             </div>
@@ -641,7 +649,24 @@
 
 
             <!-- RESET -->
+              <!-- DISCOVERED MEMBERS -->
 
+<div class="discover-members" id="discover-members" hidden>
+
+    <div class="discover-members-heading">
+        <span class="experience-label">04 / PEOPLE DISCOVERY</span>
+        <h2>People you might discover. <span>✳</span></h2>
+        <p id="discover-members-description">
+            A collection of people from the Persoby community.
+        </p>
+    </div>
+
+    <p id="discover-members-status" class="discover-members-status"
+       aria-live="polite"></p>
+
+    <div class="discover-members-grid" id="discover-members-grid"></div>
+
+</div>
             <div class="reset-area">
                 <button id="reset-discovery">RESET ↺</button>
             </div>
@@ -657,12 +682,12 @@
 
                 <div>
                     <span class="eyebrow">PERSOBY ARCHIVES / VOL. 001</span>
-                    <h2>THE HUMAN INDEX <span>✳</span></h2>
+                    <h2>THE PEOPLES <span>✳</span></h2>
                 </div>
 
                 <div class="archive-status">
                     <span class="status-dot"></span>
-                    INDEXING HUMANITY
+                    INDEXING WHOEVER JOINED,CUZ IDK
                 </div>
 
             </div>
@@ -676,7 +701,7 @@
                 </div>
 
                 <span class="database-status">
-                    DATABASE STATUS: AWAITING DISCOVERY
+                    DATABASE STATUS: NOBODY YET,YOU'RE SPECIAL
                 </span>
 
             </div>

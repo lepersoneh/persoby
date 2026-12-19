@@ -681,7 +681,7 @@ function calculateAnimal() {
 
 // CREATE PROFILE BUTTON
  const finishProfile = document.querySelector("#profile-finish");
-finishProfile.addEventListener("click", function() {
+  finishProfile.addEventListener("click", async function() {
 
     // Check that all animal questions are answered
     for (let question = 1; question <= 7; question++) {
@@ -717,15 +717,47 @@ finishProfile.addEventListener("click", function() {
             )
         ).map(item => item.value),
 
-        animal: calculateAnimal()
+        animal: isEditMode
+    ? (editingProfile?.animal || calculateAnimal())
+    : calculateAnimal()
     };
 
     localStorage.setItem(
         "persobyProfile",
         JSON.stringify(profile)
     );
+    // Save profile to Supabase if the user is logged in
+async function saveProfileToCloud(profile) {
+    const { data: { session } } =
+        await window.persobySupabase.auth.getSession();
 
-    window.location.href = "profile.html";
+    if (!session) return;
+
+    const { error } = await window.persobySupabase
+        .from("profiles")
+        .upsert({
+            id: session.user.id,
+            name: profile.name,
+            bio: profile.bio,
+            mbti: profile.mbti,
+            talents: profile.talents,
+            interests: profile.interests,
+            animal: profile.animal
+        });
+
+    if (error) {
+        console.error("Cloud profile saving failed:", error);
+    } else {
+        console.log("Persoby profile saved to cloud!");
+    }
+}
+
+await saveProfileToCloud(profile);
+
+// Register this saved profile in the shared counter
+await registerSavedProfile();
+
+window.location.href = "profile.html";
 
 });
 
@@ -796,6 +828,80 @@ if (
     profileCreator.style.display = "block";
 }
 
+// =================================
+// PERSOBY — LOAD PROFILE FOR EDITING
+// =================================
+
+const isEditMode = pageParams.has("edit");
+ let editingProfile = null;
+async function loadProfileForEditing() {
+    if (!isEditMode) return;
+
+    let profile = null;
+
+    const { data: { session }, error: sessionError } =
+        await window.persobySupabase.auth.getSession();
+
+    if (sessionError) {
+        console.error("Session error:", sessionError);
+        return;
+    }
+
+    if (session) {
+        const { data, error } = await window.persobySupabase
+            .from("profiles")
+            .select("*")
+            .eq("id", session.user.id)
+            .maybeSingle();
+
+        if (error) {
+            console.error("Profile loading error:", error);
+            return;
+        }
+
+        profile = data;
+    } else {
+        profile = JSON.parse(
+            localStorage.getItem("persobyProfile")
+        );
+    }
+
+    if (!profile) {
+        alert("No saved profile was found.");
+        return;
+    }
+     editingProfile = profile;
+    // Restore identity
+    profileName.value = profile.name || "";
+    profileBio.value = profile.bio || "";
+
+    // Restore talents
+    document.querySelectorAll(
+        'input[name="profile-talent"]'
+    ).forEach(input => {
+        input.checked = profile.talents?.includes(input.value) || false;
+    });
+
+    // Restore MBTI
+    document.querySelectorAll(
+        'input[name="profile-mbti"]'
+    ).forEach(input => {
+        input.checked = input.value === profile.mbti;
+    });
+
+    // Restore interests
+    document.querySelectorAll(
+        'input[name="profile-interest"]'
+    ).forEach(input => {
+        input.checked = profile.interests?.includes(input.value) || false;
+    });
+
+    console.log("Persoby profile loaded for editing!");
+}
+
+loadProfileForEditing();
+
+
 // REGISTER PERSOBY SERVICE WORKER
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
@@ -807,4 +913,224 @@ if ("serviceWorker" in navigator) {
         console.error("Service worker registration failed:", error);
       });
   });
+}
+// =================================
+// PERSOBY ACCOUNT STATUS
+// =================================
+
+async function updateAccountStatus() {
+    const accountStatus = document.querySelector("#account-status");
+
+    if (!accountStatus) return;
+
+    const { data: { session }, error } =
+        await window.persobySupabase.auth.getSession();
+
+    if (error) {
+        accountStatus.textContent = "Account unavailable";
+        return;
+    }
+
+    if (session) {
+        accountStatus.textContent = "ACCOUNT CONNECTED ✳";
+    } else {
+        accountStatus.innerHTML =
+    '<a href="auth.html" class="nav-button">LOG IN ↗</a>';
+    }
+}
+
+updateAccountStatus();
+
+// Listen for login and logout changes
+
+window.persobySupabase.auth.onAuthStateChange(
+    (_event, session) => {
+        const accountStatus =
+            document.querySelector("#account-status");
+
+        if (!accountStatus) return;
+
+        if (session) {
+            accountStatus.innerHTML =
+                '<button id="logout-button" class="nav-button">LOG OUT ↗</button>';
+
+            const logoutButton =
+                document.querySelector("#logout-button");
+
+            logoutButton.addEventListener("click", async () => {
+                logoutButton.disabled = true;
+
+                const { error } =
+                    await window.persobySupabase.auth.signOut();
+
+                if (error) {
+                    console.error("Logout failed:", error.message);
+                    logoutButton.disabled = false;
+                }
+            });
+        } else {
+            accountStatus.innerHTML =
+                '<a href="auth.html" class="nav-button">LOG IN ↗</a>';
+        }
+    }
+);
+
+
+// =================================
+// PERSOBY — PEOPLE JOINED COUNTER
+// =================================
+
+
+// =================================
+// PERSOBY — PEOPLE JOINED COUNTER
+// =================================
+
+// Give each anonymous profile a persistent identifier.
+
+function getPersobyPersonId() {
+    let personId = localStorage.getItem("persobyPersonId");
+
+    if (!personId) {
+        personId = crypto.randomUUID();
+
+        localStorage.setItem(
+            "persobyPersonId",
+            personId
+        );
+    }
+
+    return personId;
+}
+
+
+// Register a profile only if one has actually been saved.
+
+async function registerSavedProfile() {
+
+    const localProfile = localStorage.getItem("persobyProfile");
+
+    let hasProfile = false;
+
+    if (localProfile) {
+        try {
+            hasProfile = !!JSON.parse(localProfile);
+        } catch (error) {
+            console.error("Saved profile could not be read:", error);
+        }
+    }
+
+    const { data: sessionData, error: sessionError } =
+        await window.persobySupabase.auth.getSession();
+
+    if (sessionError) {
+        console.error("Session check failed:", sessionError);
+        return;
+    }
+
+    const session = sessionData.session;
+
+    // Also recognise profiles saved to the cloud on another device.
+
+    if (session) {
+
+        const { data, error } = await window.persobySupabase
+            .from("profiles")
+            .select("id")
+            .eq("id", session.user.id)
+            .maybeSingle();
+
+        if (error) {
+            console.error("Cloud profile check failed:", error);
+            return;
+        }
+
+        if (data) {
+            hasProfile = true;
+        }
+    }
+
+    // Visitors without saved profiles are not counted.
+
+    if (!hasProfile) {
+        return;
+    }
+
+    const personId = getPersobyPersonId();
+
+    const { data, error } = await window.persobySupabase
+        .rpc("register_people_joined", {
+            p_local_id: personId
+        });
+
+    if (error) {
+        console.error("Profile registration failed:", error);
+        return;
+    }
+
+    console.log("Persoby profile registered!", data);
+
+    return data;
+}
+
+
+// Display the shared total.
+
+async function updatePeopleCounter() {
+
+    const counter = document.querySelector(".counter-number");
+    const status = document.querySelector(".database-status");
+
+    if (!counter || !status) return;
+
+    try {
+
+        // Register any previously saved local profile first.
+        await registerSavedProfile();
+
+        const { data, error } = await window.persobySupabase
+            .rpc("get_people_joined_count");
+
+        if (error) {
+            throw error;
+        }
+
+        counter.textContent = String(data).padStart(3, "0");
+
+        status.textContent = "DATABASE STATUS: CONNECTED ✳";
+
+    } catch (error) {
+
+        console.error("Counter error:", error);
+
+        status.textContent = "DATABASE STATUS: CONNECTION ERROR";
+
+    }
+}
+
+
+// Start the counter.
+
+updatePeopleCounter();
+
+// HIDE PROFILE BUILDER IF A GUEST PROFILE ALREADY EXISTS
+
+const homepageProfileBuilder = document.querySelector("#profile");
+
+if (
+    homepageProfileBuilder &&
+    localStorage.getItem("persobyProfile")
+) {
+    homepageProfileBuilder.style.display = "none";
+}
+
+// ALLOW USERS TO OPEN THE BUILDER AGAIN
+
+const buildProfileLink = document.querySelector(
+    '.nav-links a[href="index.html#profile"]'
+);
+
+if (buildProfileLink && homepageProfileBuilder) {
+    buildProfileLink.addEventListener("click", function () {
+        homepageProfileBuilder.style.display = "block";
+    });
 }

@@ -25,7 +25,7 @@ const animalDetails = {
     },
     wolf: {
         name: "The Wolf",
-        description: "Loyal, thoughtful and quietly determined. Trust and meaningful connections matter to you."
+        description: "Loyal, thoughtful and quietly determined. Trust and meaningful relationships matter to you."
     },
     rabbit: {
         name: "The Rabbit",
@@ -35,16 +35,46 @@ const animalDetails = {
 
 // Find the saved profile section
 const savedProfile = document.querySelector("#saved-profile");
+const supabaseClient = window.persobySupabase;
+// Load the profile
+async function loadProfile() {
+    const { data: { session } } =
+        await supabaseClient.auth.getSession();
 
-// Retrieve the saved profile
-const profile = JSON.parse(localStorage.getItem("persobyProfile"));
+    let profile = null;
 
-// If no profile exists, return to the creation page
-if (!profile) {
-    window.location.href = "index.html#profile";
-} else {
+    if (session) {
+        const { data, error } = await supabaseClient
+            .from("profiles")
+            .select("*")
+            .eq("id", session.user.id)
+            .maybeSingle();
 
-    // Display the saved profile
+        if (error) {
+    console.error("Profile loading error:", error);
+    return;
+} else if (data) {
+    profile = data;
+}
+    }
+
+    // Use local storage only when nobody is logged in
+if (!session) {
+    profile = JSON.parse(
+        localStorage.getItem("persobyProfile")
+    );
+}
+    
+
+    if (!profile) {
+    if (session) {
+        window.location.href = "index.html#profile";
+    } else {
+        window.location.href = "auth.html";
+    }
+    return;
+}
+
     document.querySelector("#saved-name").textContent = profile.name || "";
     document.querySelector("#saved-bio").textContent =
         profile.bio || "A little mystery remains...";
@@ -75,6 +105,8 @@ if (!profile) {
     // Show the profile
     savedProfile.style.display = "block";
 }
+
+    loadProfile();
 
 // Restore saved avatar
 const savedAvatar = localStorage.getItem("persobyAvatar");
